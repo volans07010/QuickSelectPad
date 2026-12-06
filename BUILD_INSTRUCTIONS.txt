@@ -1,0 +1,31 @@
+QuickSelectPad - how to get the controller plugin (.dll)
+
+You do this once. GitHub's free build service turns these files into QuickSelectPad.dll for you.
+The build can take 10 minutes or more. That is normal.
+
+PART 1 - Put the files on GitHub
+1. Go to github.com and sign in (a free account is fine).
+2. Click the + at the top right, then "New repository".
+3. Repository name: QuickSelectPad. Choose "Public". Click "Create repository".
+4. On the new page click the link "uploading an existing file".
+5. Unzip QuickSelectPad_Plugin.zip on your computer. Open the unzipped folder.
+   You should see: .github, src, xmake.lua, BUILD_INSTRUCTIONS.txt.
+   (If you cannot see the .github folder, open the View menu in File Explorer, then Show,
+   then turn on "Hidden items".)
+6. Select everything inside that folder and drag it into the GitHub page.
+7. Wait until all files show as uploaded, then click the green "Commit changes" button.
+
+PART 2 - Let GitHub build it
+8. Click the "Actions" tab at the top of the repository.
+   If it asks you to enable workflows, click the green button to enable them.
+9. A build called "Build" starts by itself. Wait until it shows a green check mark.
+   (A yellow circle means it is still working. A red X means it failed.)
+10. If it shows a RED X: click the failed run, click "build", copy the red error text and send it to me.
+11. If it shows a green check: click the run, scroll to the bottom to "Artifacts", and download "QuickSelectPad".
+
+PART 3 - Install it
+12. Unzip the download. You get QuickSelectPad.dll.
+13. Copy QuickSelectPad.dll into your Skyrim folder at Data\SKSE\Plugins
+    (create the Plugins folder if it does not exist).
+    Needs SKSE and Address Library for SKSE Plugins, which you already use.
+14. Update the QuickSelect scripts as usual (the other zip), then start the game.
