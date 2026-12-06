@@ -13,6 +13,15 @@
 
 #include "pch.h"
 
+// Windows types (DWORD, LoadLibrary ...) are not pulled in by the library, so add them here.
+#ifndef WIN32_LEAN_AND_MEAN
+#	define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#	define NOMINMAX
+#endif
+#include <Windows.h>
+
 namespace
 {
     // Same memory layout as Windows' XINPUT_STATE, declared here so no extra header is needed.
@@ -64,10 +73,8 @@ namespace
             }
         }
         if (!getState) {
-            SKSE::log::error("QuickSelectPad: XInput could not be loaded");
             return;
         }
-        SKSE::log::info("QuickSelectPad: watching the controller");
 
         bool down[kCodeCount]{};
         std::chrono::steady_clock::time_point nextRepeat[kCodeCount]{};
@@ -130,7 +137,7 @@ namespace
     }
 }
 
-SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
+SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
     SKSE::Init(a_skse);
     SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
