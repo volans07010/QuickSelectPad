@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get CommonLibSSE
+        shell: bash
+        run: |
+          mkdir -p lib
+          git clone --recurse-submodules https://github.com/libxse/commonlibsse lib/commonlibsse
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: latest
+
+      - name: Build
+        run: |
+          xmake f -y -m releasedbg
+          xmake build -y
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuickSelectPad
+          path: |
+            build/windows/x64/releasedbg/*.dll
